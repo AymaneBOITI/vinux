@@ -68,7 +68,7 @@ export interface LyricLine {
 /** Parse LRCLIB-style synced lyrics "[mm:ss.xx] text". */
 export function parseSyncedLyrics(raw: string): LyricLine[] {
   const out: LyricLine[] = [];
-  const re = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]\s*(.*)/g;
+  const re = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\][ \t]*(.*)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(raw))) {
     const min = parseInt(m[1], 10);
