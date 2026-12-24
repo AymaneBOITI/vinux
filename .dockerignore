@@ -17,3 +17,6 @@ Dockerfile
 .dockerignore
 docker-compose.yml
 README.md
+tests
+scripts
+vitest.config.mts
