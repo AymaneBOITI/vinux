@@ -1,0 +1,31 @@
+# Dependabot opens a pull request for each new version. The workflow in
+# .github/workflows/docker-publish.yml verifies it, merges patch updates by
+# itself and republishes the image. Everything else waits for a review.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Paris
+    # Separate groups, so that a minor update never holds back the patches.
+    groups:
+      patches:
+        update-types: [patch]
+      minors:
+        update-types: [minor]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Paris
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
